@@ -41,35 +41,10 @@ def mostrar_agenda(agenda):
         print(frase)
 
 
-def definir_opcoes():
-    while True:
-        print("1 = Segunda-feira ")
-        print("2 = Terça-feira ")
-        print("3 = Quarta-feira ")
-        print("4 = Quinta-feira ")
-        print("5 = Sexta-feira ")
-
-        opcao_dia = int(input("Digite o número correspondente ao dia escolhido: "))
-        if opcao_dia >= 1 and opcao_dia <= 5:
-            break
-        print("Opção inexistente!, digite uma opção válida: ")
-
-    while True:
-        opcao_horario = int(input("Digite o horário desejado: "))
-        if opcao_horario >= 8 and opcao_horario <= 15:
-            break
-        print("Horário inexistente para reservar!")
-
-    posicao_horarios = horarios.index(opcao_horario)
-    posicao_dia = opcao_dia - 1
-
-    return posicao_dia, posicao_horarios
-
-
 def consultar_horario(agenda):
     posicao_dia, posicao_horarios = definir_opcoes()
 
-    print(f"{dias[posicao_dia]}")
+    print(f"Dia: {dias[posicao_dia]}")
     print(
         f"Horário : {agenda[posicao_dia][posicao_horarios]['horario']} | {agenda[posicao_dia][posicao_horarios]['situacao']} "
     )
@@ -112,6 +87,31 @@ def fazer_reserva(agenda, historico):
             + " - "
             + motivo
         )
+
+
+def definir_opcoes():
+    while True:
+        print("1 = Segunda-feira ")
+        print("2 = Terça-feira ")
+        print("3 = Quarta-feira ")
+        print("4 = Quinta-feira ")
+        print("5 = Sexta-feira ")
+
+        opcao_dia = int(input("Digite o número correspondente ao dia escolhido: "))
+        if opcao_dia >= 1 and opcao_dia <= 5:
+            break
+        print("Opção inexistente!, digite uma opção válida: ")
+
+    while True:
+        opcao_horario = int(input("Digite o horário desejado: "))
+        if opcao_horario >= 8 and opcao_horario <= 15:
+            break
+        print("Horário inexistente para reservar!")
+
+    posicao_horarios = horarios.index(opcao_horario)
+    posicao_dia = opcao_dia - 1
+
+    return posicao_dia, posicao_horarios
 
 
 def cancelar_reserva(agenda, historico):
@@ -166,13 +166,24 @@ def mostrar_total(matriz_base):
 
         for j in range(len(matriz_base[i])):
             horarios_ocupados = {}
-            if matriz_base[i][j]['situacao'] != "LIVRE":
+            if matriz_base[i][j]["situacao"] != "LIVRE":
                 contador_horarios_ocupados += 1
                 horarios_ocupados_por_dia += 1
-                horarios_ocupados = {matriz_base[i][j]["horario"] : 1}
+                horarios_ocupados = matriz_base[i][j]["horario"]
                 relacao_ocupacao_horario.append(horarios_ocupados)
         relacao_ocupacao_dia.append(horarios_ocupados_por_dia)
-        print(relacao_ocupacao_horario)
+
+    relacao_quantidade = []
+    for index, i in enumerate(relacao_ocupacao_horario):
+        quantidade = relacao_ocupacao_horario.count(i)
+        relacao_quantidade.append({i: quantidade})
+
+    if quantidade > 1:
+        del relacao_quantidade[index]
+
+    for i in relacao_quantidade:
+        for horario, quantidade in i.items():
+            print(f"Horário: {horario}h - {quantidade} reserva(s)")
 
     mais_ocupado = max(relacao_ocupacao_dia)
 
